@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --bg-white: #FFFFFF;
+  --bg-offwhite: #F5F7FA;
+  --border-subtle: #E5E7EB;
+  --text-charcoal: #111827;
+  --text-slate: #4B5563;
+  --text-muted: #6B7280;
+  --accent-yellow: #FACC15;
+  --accent-yellow-hover: #EAB308;
+  --accent-blue: #0095F6;
+  --navy-oceanic: #072033;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-charcoal);
+    background-color: var(--bg-white);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Balanced oceanic gradient overlay for full-bleed hero sections */
+.hero-oceanic-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(7, 32, 51, 0.92) 0%,
+    rgba(7, 32, 51, 0.78) 52%,
+    rgba(7, 32, 51, 0.48) 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .hero-oceanic-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 32, 51, 0.86) 0%,
+      rgba(7, 32, 51, 0.82) 60%,
+      rgba(7, 32, 51, 0.90) 100%
+    );
+  }
+}
+
+/* Scroll-triggered reveal transition */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle card hover lift */
+.card-lift {
+  transition:
+    transform 0.22s var(--ease-out-expo),
+    box-shadow 0.22s var(--ease-out-expo),
+    border-color 0.22s var(--ease-out-expo);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -10px rgba(7, 32, 51, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-lift,
+  .card-lift:hover {
+    transform: none;
+    transition: none;
+  }
+}

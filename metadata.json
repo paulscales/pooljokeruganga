@@ -1,0 +1,6 @@
+{
+  "name": "Pool Joker Uganda Limited",
+  "description": "Swimming pool construction, custom design, renovation, equipment repair, chemicals, and 24-hour maintenance services in Kampala, Uganda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
